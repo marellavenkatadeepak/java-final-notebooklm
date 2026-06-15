@@ -1,0 +1,20 @@
+# Groq Chatbot - Git Ignore
+# -------------------------
+
+# Environment & secrets — NEVER commit these
+.env
+.env.*
+!.env.example
+
+# Maven build output
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.class
+
+# OS artifacts
+.DS_Store
+Thumbs.db
