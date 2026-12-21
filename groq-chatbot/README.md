@@ -1,19 +1,6 @@
 # 🤖 Groq AI Chatbot (Java)
 
-A production-grade Java CLI chatbot powered by the **Groq API** (llama3, mixtral, gemma models).
-
----
-
-## ✨ Features
-
-- 🔥 **Blazing fast** — Groq's LPU™ inference engine
-- 💬 **Conversation memory** — sliding window of last 20 turns
-- 🎨 **Polished ANSI CLI** — colored output, token stats, timing
-- 🔑 **Secure config** — API key loaded from `.env`, never in source
-- 🧱 **Clean architecture** — Config → Client → Service → UI layers
-- 🧪 **Unit tested** — JUnit 5 + Mockito
-
----
+The default entry point serves the browser UI at `http://localhost:7070` through Javalin. Run these commands from `groq-chatbot/`. See the [root guide](../README.md) for verification steps.
 
 ## 🚀 Quick Start
 
@@ -55,7 +42,9 @@ java -jar target/groq-chatbot-1.0.0.jar
 
 ---
 
-## 🎮 CLI Commands
+## Optional console implementation
+
+These commands belong to `ChatConsole`. The packaged application starts the web server.
 
 | Command | Description |
 |---------|-------------|
@@ -93,14 +82,14 @@ java -jar target/groq-chatbot-1.0.0.jar
 Main.java
   └─ AppConfig        (reads .env → typed config)
   └─ GroqApiClient    (OkHttp + Gson HTTP client)
-  └─ ChatService      (conversation history + request building)
-  └─ ChatConsole      (ANSI REPL with slash commands)
+  └─ WebServer        (browser UI, health, chat and reset endpoints)
 ```
 
 **Package structure:**
 ```
 com.groqchat/
 ├── Main.java
+├── web/WebServer.java
 ├── config/AppConfig.java
 ├── model/
 │   ├── Message.java
